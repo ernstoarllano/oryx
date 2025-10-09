@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(222.2 84% 4.9%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --radius: 0.5rem;
+
+  --sidebar: hsl(207 100% 10%);
+  --sidebar-foreground: hsl(0 0% 100%);
+  --sidebar-trigger-foreground: hsl(207 100% 10%);
+  --sidebar-group-action-hover: hsl(0 0% 100% / 0.1);
+  --sidebar-group-action-hover-foreground: hsl(0 0% 100% / 0.8);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-trigger-foreground: var(--sidebar-trigger-foreground);
+  --color-sidebar-group-action-hover: var(--sidebar-group-action-hover);
+  --color-sidebar-group-action-hover-foreground: var(
+    --sidebar-group-action-hover-foreground
+  );
+}
