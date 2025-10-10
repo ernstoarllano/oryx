@@ -16,7 +16,7 @@ export const userKeys = {
 export function useUsers() {
   return useSuspenseQuery({
     queryKey: userKeys.lists(),
-    queryFn: usersApi.getUsers
+    queryFn: ({ signal }) => usersApi.getUsers(signal)
   });
 }
 
@@ -24,7 +24,7 @@ export function useUsers() {
 export function useUser(id: number) {
   return useSuspenseQuery({
     queryKey: userKeys.detail(id),
-    queryFn: () => usersApi.getUser(id)
+    queryFn: ({ signal }) => usersApi.getUser(id, signal)
   });
 }
 
