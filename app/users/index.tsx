@@ -8,19 +8,22 @@ import type { User } from '@/types/api';
 import { DataTable } from '@/components/data-table';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { PageLoading } from '@/components/loading-spinner';
+import { UserCreateDialog } from '@/components/user-create-dialog';
 import { UserEditDialog } from '@/components/user-edit-dialog';
 import { UsersDataTable } from '@/components/users-data-table';
 
 import { Button } from '@/ui/button';
 
-import { useDeleteUser, useUpdateUser, useUsers } from '@/hooks/use-users';
+import { useCreateUser, useDeleteUser, useUpdateUser, useUsers } from '@/hooks/use-users';
 
 function UsersContent() {
   const { data: users } = useUsers();
+  const { mutate: createUser, isPending: isCreating } = useCreateUser();
   const { mutate: deleteUser } = useDeleteUser();
   const { mutate: updateUser, isPending: isUpdating } = useUpdateUser();
 
   const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   const handleEdit = (user: User) => {
     setEditingUser(user);
@@ -31,8 +34,12 @@ function UsersContent() {
   };
 
   const handleCreate = () => {
-    console.log('Create new user');
-    // TODO: Open create modal
+    setIsCreateDialogOpen(true);
+  };
+
+  const handleCreateSubmit = (data: UserFormData) => {
+    createUser(data);
+    setIsCreateDialogOpen(false);
   };
 
   const handleEditSubmit = (data: UserFormData) => {
@@ -62,6 +69,13 @@ function UsersContent() {
 
       <DataTable columns={columns} data={users} />
       {DialogComponent}
+
+      <UserCreateDialog
+        open={isCreateDialogOpen}
+        onOpenChange={setIsCreateDialogOpen}
+        onSubmit={handleCreateSubmit}
+        isLoading={isCreating}
+      />
 
       <UserEditDialog
         user={editingUser}

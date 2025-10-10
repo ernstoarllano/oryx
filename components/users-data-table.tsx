@@ -105,7 +105,7 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
                       toast.success('Email copied to clipboard', {
                         description: `${user.email} has been copied to your clipboard.`
                       });
-                    } catch (error) {
+                    } catch (_error) {
                       toast.error('Failed to copy email', {
                         description: 'Unable to copy email to clipboard.'
                       });
