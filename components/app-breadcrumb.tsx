@@ -1,4 +1,5 @@
-import { Link, useRouter } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
+import React from 'react';
 
 import {
   Breadcrumb,
@@ -10,23 +11,31 @@ import {
 } from '@/ui/breadcrumb';
 
 export function AppBreadcrumb() {
-  const router = useRouter();
+  const location = useLocation();
+  const pathname = location.pathname;
 
-  // Get the current route matches - this gives us the full route hierarchy
-  const matches = router.state.matches;
+  // Build breadcrumb items from current path
+  const segments = pathname.split('/').filter(Boolean);
 
-  // Build breadcrumb items from route matches
-  const breadcrumbItems = matches.map((match, index) => {
-    const isLast = index === matches.length - 1;
-    const pathname = match.pathname;
+  const breadcrumbItems = [
+    {
+      href: '/',
+      label: 'Dashboard',
+      isCurrentPage: pathname === '/'
+    }
+  ];
 
-    const label = generateLabelFromPath(pathname);
+  // Add additional segments
+  let currentPath = '';
+  segments.forEach((segment, index) => {
+    currentPath += `/${segment}`;
+    const isLast = index === segments.length - 1;
 
-    return {
-      href: pathname,
-      label,
+    breadcrumbItems.push({
+      href: currentPath,
+      label: generateLabelFromPath(currentPath),
       isCurrentPage: isLast
-    };
+    });
   });
 
   function generateLabelFromPath(path: string): string {
@@ -39,8 +48,8 @@ export function AppBreadcrumb() {
     <Breadcrumb>
       <BreadcrumbList>
         {breadcrumbItems.map((item, index) => (
-          <>
-            <BreadcrumbItem key={item.href}>
+          <React.Fragment key={item.href}>
+            <BreadcrumbItem>
               {item.isCurrentPage ? (
                 <BreadcrumbPage>{item.label}</BreadcrumbPage>
               ) : (
@@ -49,8 +58,8 @@ export function AppBreadcrumb() {
                 </BreadcrumbLink>
               )}
             </BreadcrumbItem>
-            {index < breadcrumbItems.length - 1 && <BreadcrumbSeparator key={`sep-${index}`} />}
-          </>
+            {index < breadcrumbItems.length - 1 && <BreadcrumbSeparator />}
+          </React.Fragment>
         ))}
       </BreadcrumbList>
     </Breadcrumb>
