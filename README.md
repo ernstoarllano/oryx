@@ -55,26 +55,40 @@ bun format
 
 ```
 src/
-├── app/                    # TanStack Router file-based routes
-│   ├── __root.tsx         # Root layout with providers
-│   ├── index.tsx          # Dashboard page
-│   └── users/             # Users feature pages
-├── components/            # Reusable UI components
-│   ├── app-sidebar.tsx    # Main navigation sidebar
-│   ├── app-breadcrumb.tsx # Dynamic breadcrumb navigation
-│   ├── data-table.tsx     # Generic data table with search/filter
-│   ├── user-dropdown.tsx  # User profile dropdown
-│   └── users-data-table.tsx # Users-specific table configuration
-├── hooks/                 # Custom React hooks
-│   └── use-users.ts       # User CRUD operations with TanStack Query
-├── lib/                   # Utility functions and configurations
-│   ├── query-client.ts    # TanStack Query configuration
-│   └── validations/       # Zod schemas for form validation
-├── types/                 # TypeScript type definitions
-│   └── api.ts            # API response types
-├── ui/                    # shadcn/ui component library
-└── styles/               # Global styles and CSS variables
-    └── global.css        # Tailwind + custom CSS variables
+├── app/                         # TanStack Router file-based routes
+│   ├── __root.tsx               # Root layout with providers
+│   ├── index.tsx                # Dashboard page
+│   └── users/                   # Users feature pages
+├── api/                         # API client and service modules
+│   ├── client.ts                # Generic API client with abort signals
+│   └── users.ts                 # Users API service with CRUD operations
+├── components/                  # Feature-based components
+│   ├── app/                     # App-level components
+│   │   ├── app-sidebar.tsx      # Main navigation sidebar
+│   │   └── app-breadcrumb.tsx   # Dynamic breadcrumb navigation
+│   ├── users/                   # User-specific components
+│   │   ├── user-dropdown.tsx    # User profile dropdown
+│   │   └── users-data-table.tsx # Users-specific table configuration
+│   ├── dialogs/                 # Dialog components
+│   │   ├── user-create-dialog.tsx
+│   │   └── user-edit-dialog.tsx
+│   ├── errors/                  # Error handling components
+│   │   └── error-boundary.tsx
+│   ├── loading/                 # Loading state components
+│   │   └── loading-spinner.tsx
+│   ├── charts/                  # Chart components
+│   │   └── area-chart.tsx
+│   └── data-table.tsx           # Generic data table with search/filter
+├── hooks/                       # Custom React hooks
+│   └── use-users.ts             # User CRUD operations with TanStack Query
+├── lib/                         # Utility functions and configurations
+│   ├── query-client.ts          # TanStack Query configuration
+│   └── validations/             # Zod schemas for form validation
+├── types/                       # TypeScript type definitions
+│   └── api.ts                   # API response types
+├── ui/                          # Primitive components
+└── styles/                      # Global styles and CSS variables
+    └── global.css               # Tailwind + custom CSS variables
 ```
 
 ## Key Features
