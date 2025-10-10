@@ -1,1 +1,198 @@
 # React + TypeScript + Vite
+
+A modern React application built with TypeScript, featuring a comprehensive user management system with CRUD operations, data tables, and a polished UI.
+
+## Project Goals
+
+This project demonstrates modern React patterns and explores TanStack Router as an alternative to Next.js for applications that don't require server-side rendering. The focus is on simplicity, type safety, and developer experience.
+
+## Quick Start
+
+```bash
+# Install dependencies
+bun install
+
+# Start development server
+bun dev
+
+# Run tests
+bun run test
+
+# Run e2e tests
+bun run test:e2e
+
+# Lint and format
+bun lint
+bun format
+```
+
+## Architecture Overview
+
+### Core Technologies
+
+- **React 19** with TypeScript for type safety
+- **TanStack Router** for file-based routing with type safety
+- **TanStack Query v5** for server state management with Suspense
+- **TanStack Table** for powerful data table functionality
+- **React Hook Form + Zod** for form handling and validation
+- **Tailwind CSS v4** for styling with CSS variables
+- **shadcn/ui** for accessible, customizable components
+- **Sonner** for toast notifications
+- **Vitest + Playwright** for comprehensive testing
+
+### Project Structure
+
+```
+src/
+├── app/                    # TanStack Router file-based routes
+│   ├── __root.tsx         # Root layout with providers
+│   ├── index.tsx          # Dashboard page
+│   └── users/             # Users feature pages
+├── components/            # Reusable UI components
+│   ├── app-sidebar.tsx    # Main navigation sidebar
+│   ├── app-breadcrumb.tsx # Dynamic breadcrumb navigation
+│   ├── data-table.tsx     # Generic data table with search/filter
+│   ├── user-dropdown.tsx  # User profile dropdown
+│   └── users-data-table.tsx # Users-specific table configuration
+├── hooks/                 # Custom React hooks
+│   └── use-users.ts       # User CRUD operations with TanStack Query
+├── lib/                   # Utility functions and configurations
+│   ├── query-client.ts    # TanStack Query configuration
+│   └── validations/       # Zod schemas for form validation
+├── types/                 # TypeScript type definitions
+│   └── api.ts            # API response types
+├── ui/                    # shadcn/ui component library
+└── styles/               # Global styles and CSS variables
+    └── global.css        # Tailwind + custom CSS variables
+```
+
+## Key Features
+
+### 1. User Management System
+
+- **CRUD Operations**: Create, read, update, and delete users
+- **Real API Integration**: Uses JSONPlaceholder API with TanStack Query
+- **Form Validation**: React Hook Form with Zod schemas
+- **Toast Notifications**: Success/error feedback with Sonner
+
+### 2. Advanced Data Table
+
+- **Global Search**: Search across all columns simultaneously
+- **Column Visibility**: Toggle columns on/off
+- **Row Selection**: Multi-select with checkboxes
+
+### 3. Modern UI/UX
+
+- **Collapsible Sidebar**: Icon-only mode with tooltips
+- **Breadcrumb Navigation**: Dynamic route-based breadcrumbs
+- **User Profile Dropdown**: Account management with actions
+- **Consistent Theming**: CSS variables for easy customization
+- **Accessibility**: ARIA labels, keyboard navigation, screen reader support
+
+## Architecture Decisions
+
+### Why TanStack Router?
+
+- **File-based routing** makes navigation intuitive
+- **Type-safe routing** prevents broken links at compile time
+- **Built-in data loading** with loaders and search params
+- **Nested layouts** for consistent UI structure
+
+### Why TanStack Query v5?
+
+- **Server state management** with caching and synchronization
+- **Suspense integration** for better loading states
+- **Optimistic updates** for immediate user feedback
+- **Background refetching** keeps data fresh
+- **Error boundaries** for graceful error handling
+
+### Why React Hook Form + Zod?
+
+- **Performance**: Uncontrolled components with minimal re-renders
+- **Type safety**: Zod schemas provide runtime validation
+- **Developer experience**: Excellent TypeScript integration
+
+### Why shadcn/ui?
+
+- **Accessibility**: Built on Radix UI primitives
+- **Customizable**: Copy-paste components, not npm dependencies
+- **Consistent**: Unified design system
+- **Modern**: Uses latest React patterns and CSS features
+
+### Why Tailwind CSS v4?
+
+- **Utility-first**: Rapid development with consistent spacing
+- **CSS variables**: Easy theming and customization
+- **Performance**: Purged unused styles in production
+- **Developer experience**: IntelliSense and consistent API
+
+## Styling Approach
+
+### CSS Variables
+
+The app uses CSS custom properties for consistent theming:
+
+```css
+:root {
+  --primary: hsl(201 46% 20%);
+  --sidebar: hsl(207 100% 10%);
+  --background: hsl(0 0% 100%);
+  /* ... */
+}
+```
+
+## Package Management
+
+Using **Bun** for faster package management:
+
+- **Faster installs** than npm/yarn
+- **Built-in bundler** for development
+- **TypeScript support** out of the box
+
+## Next Steps
+
+### Future Enhancements
+
+1. **React 19 Features**:
+   - **React Compiler**: Automatic memoization and optimization
+   - **Actions**: Server actions for form handling and mutations
+   - **use() Hook**: Suspense-based data fetching
+   - **Document Metadata**: Built-in SEO and meta tag management
+   - **Activity**: Enhanced loading states and transitions
+
+2. **Advanced Features**:
+   - **Advanced filtering** with date ranges and categories
+   - **Export functionality** (CSV, PDF)
+   - **Dark mode** implementation
+
+### Getting Started
+
+1. Clone the repository
+2. Run `bun install` to install dependencies
+3. Run `bun dev` to start the development server
+4. Open `http://localhost:5173` in your browser
+
+### Code Standards
+
+- Follow the existing TypeScript patterns
+- Use functional components with hooks
+- Write tests for new features
+- Update documentation for API changes
+- Follow the established file naming conventions (kebab-case)
+
+### Pull Request Process
+
+1. Create a feature branch from `main`
+2. Make your changes with tests
+3. Ensure all tests pass (`bun test`)
+4. Update documentation if needed
+5. Submit a pull request with a clear description
+
+## Resources
+
+- [TanStack Router Docs](https://tanstack.com/router)
+- [TanStack Query Docs](https://tanstack.com/query)
+- [TanStack Table Docs](https://tanstack.com/table)
+- [shadcn/ui Components](https://ui.shadcn.com)
+- [React Hook Form Docs](https://react-hook-form.com)
+- [Tailwind CSS Docs](https://tailwindcss.com)
