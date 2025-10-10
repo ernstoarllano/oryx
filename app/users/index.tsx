@@ -6,11 +6,11 @@ import type { UserFormData } from '@/lib/validations/user';
 import type { User } from '@/types/api';
 
 import { DataTable } from '@/components/data-table';
-import { ErrorBoundary } from '@/components/error-boundary';
-import { PageLoading } from '@/components/loading-spinner';
-import { UserCreateDialog } from '@/components/user-create-dialog';
-import { UserEditDialog } from '@/components/user-edit-dialog';
-import { UsersDataTable } from '@/components/users-data-table';
+import { UserCreateDialog } from '@/components/dialogs/user-create-dialog';
+import { UserEditDialog } from '@/components/dialogs/user-edit-dialog';
+import { ErrorBoundary } from '@/components/errors/error-boundary';
+import { PageLoading } from '@/components/loading/loading-spinner';
+import { UsersDataTable } from '@/components/users/users-data-table';
 
 import { Button } from '@/ui/button';
 

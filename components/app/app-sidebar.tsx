@@ -1,4 +1,4 @@
-import { UserDropdown } from '@/components/user-dropdown';
+import { SidebarUserMenu } from '@/components/sidebar/sidebar-user-menu';
 import {
   Sidebar,
   SidebarContent,
@@ -79,7 +79,7 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 w-full">
-          <UserDropdown />
+          <SidebarUserMenu />
         </div>
       </SidebarFooter>
     </Sidebar>

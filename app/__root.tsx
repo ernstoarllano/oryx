@@ -2,8 +2,8 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 
-import { AppBreadcrumb } from '@/components/app-breadcrumb';
-import { AppSidebar } from '@/components/app-sidebar';
+import { AppBreadcrumb } from '@/components/app/app-breadcrumb';
+import { AppSidebar } from '@/components/app/app-sidebar';
 import { queryClient } from '@/lib/query-client';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/ui/sidebar';
 import { Toaster } from '@/ui/sonner';

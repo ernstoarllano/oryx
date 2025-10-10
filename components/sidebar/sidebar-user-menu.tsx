@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger
 } from '@/ui/dropdown-menu';
 
-export function UserDropdown() {
+export function SidebarUserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

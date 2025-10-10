@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { ConfirmationDialog } from '@/components/confirmation-dialog';
+import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog';
 
 interface ConfirmationConfig {
   title: string;

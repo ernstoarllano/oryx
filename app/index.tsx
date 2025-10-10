@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { AreaChartInteractive } from '@/components/area-chart';
+import { AreaChartInteractive } from '@/components/charts/area-chart';
 
 export const Route = createFileRoute('/')({
   component: () => (
