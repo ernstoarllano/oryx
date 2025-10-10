@@ -20,6 +20,9 @@
 
   --ring: hsl(214.3 95% 50%);
   --ring-offset: hsl(0 0% 100%);
+
+  --tooltip: hsl(207 100% 10%);
+  --tooltip-foreground: hsl(0 0% 100%);
 }
 
 @layer base {
@@ -47,4 +50,6 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-ring: var(--ring);
   --color-ring-offset: var(--ring-offset);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-foreground: var(--tooltip-foreground);
 }
