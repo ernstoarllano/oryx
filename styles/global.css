@@ -35,6 +35,26 @@
     color: hsl(var(--foreground));
   }
 }
+
+@layer components {
+  [data-sonner-toast] {
+    --normal-bg: hsl(var(--background));
+    --normal-border: hsl(var(--border));
+    --normal-text: hsl(var(--foreground));
+  }
+
+  [data-sonner-toast][data-type="success"] {
+    --normal-bg: hsl(120 100% 95%);
+    --normal-border: hsl(120 100% 85%);
+    --normal-text: hsl(120 100% 20%);
+  }
+
+  [data-sonner-toast][data-type="error"] {
+    --normal-bg: hsl(0 100% 95%);
+    --normal-border: hsl(0 100% 85%);
+    --normal-text: hsl(0 100% 20%);
+  }
+}
 @theme inline {
   --color-background: var(--background);
   --color-sidebar: var(--sidebar);
