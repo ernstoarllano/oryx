@@ -1,6 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal } from 'lucide-react';
 
+import { useConfirmationDialog } from '@/hooks/use-confirmation-dialog.tsx';
 import type { User } from '@/types/api';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
@@ -18,8 +19,10 @@ type UsersDataTableProps = {
   onDelete: (userId: number) => void;
 };
 
-export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps): ColumnDef<User>[] {
-  return [
+export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
+  const { showDialog, DialogComponent } = useConfirmationDialog();
+
+  const columns: ColumnDef<User>[] = [
     {
       id: 'select',
       header: ({ table }) => (
@@ -97,7 +100,19 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps): Colum
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => onEdit(user)}>Edit user</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onDelete(user.id)} className="text-destructive">
+              <DropdownMenuItem
+                onClick={() =>
+                  showDialog({
+                    title: 'Delete User',
+                    description: `Are you sure you want to delete ${user.name}? This action cannot be undone.`,
+                    confirmText: 'Delete',
+                    cancelText: 'Cancel',
+                    variant: 'destructive',
+                    onConfirm: () => onDelete(user.id)
+                  })
+                }
+                className="text-destructive"
+              >
                 Delete user
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -106,4 +121,6 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps): Colum
       }
     }
   ];
+
+  return { columns, DialogComponent };
 }

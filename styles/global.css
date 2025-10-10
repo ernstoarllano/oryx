@@ -11,6 +11,12 @@
   --sidebar-trigger-foreground: hsl(207 100% 10%);
   --sidebar-group-action-hover: hsl(0 0% 100% / 0.1);
   --sidebar-group-action-hover-foreground: hsl(0 0% 100% / 0.8);
+
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+
+  --ring: hsl(214.3 95% 50%);
+  --ring-offset: hsl(0 0% 100%);
 }
 
 @layer base {
@@ -32,4 +38,8 @@
   --color-sidebar-group-action-hover-foreground: var(
     --sidebar-group-action-hover-foreground
   );
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-ring-offset: var(--ring-offset);
 }
