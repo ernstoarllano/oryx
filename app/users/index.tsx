@@ -82,6 +82,7 @@ function UsersContent() {
       />
 
       <UserEditDialog
+        key={editingUser?.id}
         user={editingUser}
         open={!!editingUser}
         onOpenChange={(open) => !open && setEditingUser(null)}

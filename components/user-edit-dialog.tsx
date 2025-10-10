@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { User } from '@/types/api';
@@ -44,21 +43,9 @@ export function UserEditDialog({
     }
   });
 
-  // Reset form when user changes
-  React.useEffect(() => {
-    if (user) {
-      form.reset({
-        name: user.name,
-        username: user.username,
-        email: user.email,
-        phone: user.phone || '',
-        website: user.website || ''
-      });
-    }
-  }, [user, form]);
-
   const handleSubmit = (data: UserFormData) => {
     onSubmit(data);
+    form.reset();
   };
 
   const handleCancel = () => {
