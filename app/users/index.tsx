@@ -67,7 +67,11 @@ function UsersContent() {
         </Button>
       </div>
 
-      <DataTable columns={columns} data={users} />
+      <DataTable
+        columns={columns}
+        data={users}
+        searchPlaceholder="Search by name, email, or phone..."
+      />
       {DialogComponent}
 
       <UserCreateDialog
