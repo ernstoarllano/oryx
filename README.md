@@ -6,6 +6,17 @@ A modern React application built with TypeScript, featuring a comprehensive user
 
 This project demonstrates modern React patterns and explores TanStack Router as an alternative to Next.js for applications that don't require server-side rendering. The focus is on simplicity, type safety, and developer experience.
 
+## Design System Solutions
+
+During my conversation with Matthew Stevens, we discussed some challenges with Monte Carlo's current design system, particularly around data visualization components like charts and tables. This project demonstrates solutions to those pain points through:
+
+- **Advanced Data Tables**: Built with TanStack Table featuring global search, column visibility toggles, row selection, and sorting
+- **Interactive Charts**: Implemented with Recharts and shadcn/ui, showcasing responsive area charts with time range filtering
+- **Consistent UI Patterns**: Reusable components with proper TypeScript integration and accessibility features
+- **Modern Styling**: CSS variables for theming, responsive design, and clean visual hierarchy
+
+These components showcase the type of robust, production-ready solutions I've built in my current role, addressing common design system challenges around data presentation and user interaction.
+
 ## Quick Start
 
 ```bash
@@ -164,6 +175,7 @@ Using **Bun** for faster package management:
    - **Advanced filtering** with date ranges and categories
    - **Export functionality** (CSV, PDF)
    - **Dark mode** implementation
+   - **Context patterns** with TanStack Query for complex state management
 
 ### Getting Started
 
