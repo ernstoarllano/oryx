@@ -1,9 +1,8 @@
-import { Link, useLocation } from '@tanstack/react-router';
-import { Home, Users } from 'lucide-react';
-
+import { UserDropdown } from '@/components/user-dropdown';
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -13,6 +12,8 @@ import {
   useSidebar
 } from '@/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/ui/tooltip';
+import { Link, useLocation } from '@tanstack/react-router';
+import { Home, Users } from 'lucide-react';
 
 // Menu items for navigation
 const items = [
@@ -57,7 +58,7 @@ export function AppSidebar() {
                             </Link>
                           </SidebarMenuButton>
                         </TooltipTrigger>
-                        <TooltipContent side="right" className="bg-black">
+                        <TooltipContent side="right">
                           <p>{item.title}</p>
                         </TooltipContent>
                       </Tooltip>
@@ -76,6 +77,11 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter>
+        <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 w-full">
+          <UserDropdown />
+        </div>
+      </SidebarFooter>
     </Sidebar>
   );
 }
