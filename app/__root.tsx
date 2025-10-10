@@ -14,9 +14,9 @@ export const Route = createRootRoute({
         <AppSidebar />
         <SidebarInset>
           <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger className="-ml-1 text-sidebar-trigger-foreground" />
+            <SidebarTrigger className="-ml-1 text-sidebar-trigger-foreground bg-transparent hover:bg-transparent" />
           </header>
-          <div className="flex flex-1 flex-col gap-4 p-4">
+          <div className="flex flex-1 flex-col gap-4 p-4 overflow-y-auto">
             <Outlet />
           </div>
         </SidebarInset>

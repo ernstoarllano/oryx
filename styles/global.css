@@ -12,6 +12,9 @@
   --sidebar-group-action-hover: hsl(0 0% 100% / 0.1);
   --sidebar-group-action-hover-foreground: hsl(0 0% 100% / 0.8);
 
+  --primary: hsl(201 46% 20%);
+  --primary-foreground: hsl(0 0% 98%);
+
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(0 0% 98%);
 
@@ -38,6 +41,8 @@
   --color-sidebar-group-action-hover-foreground: var(
     --sidebar-group-action-hover-foreground
   );
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-ring: var(--ring);
