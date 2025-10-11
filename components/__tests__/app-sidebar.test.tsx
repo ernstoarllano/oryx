@@ -31,7 +31,7 @@ describe('AppSidebar', () => {
       </SidebarProvider>
     );
 
-    expect(screen.getByText('MC')).toBeInTheDocument();
+    expect(screen.getByAltText('MC')).toBeInTheDocument();
   });
 
   it('should render navigation links', () => {
@@ -78,6 +78,6 @@ describe('AppSidebar', () => {
     );
 
     const sidebar = document.querySelector('[data-sidebar="sidebar"]');
-    expect(sidebar).toHaveClass('bg-sidebar');
+    expect(sidebar).toHaveClass('sidebar-gradient');
   });
 });

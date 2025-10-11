@@ -1,3 +1,4 @@
+import { QueryClient } from '@tanstack/react-query';
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
@@ -22,5 +23,16 @@ Object.defineProperty(document, 'cookie', {
   writable: true,
   value: ''
 });
+
+// Mock query client
+export const createTestQueryClient = () => {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false
+      }
+    }
+  });
+};
 
 afterEach(cleanup);

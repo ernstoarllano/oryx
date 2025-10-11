@@ -12,7 +12,7 @@ test.describe('Home Page', () => {
 
     await expect(page.locator('[data-sidebar="sidebar"]')).toBeVisible();
 
-    await expect(page.getByText('MC')).toBeVisible();
+    await expect(page.getByAltText('MC')).toBeVisible();
 
     await expect(page.getByRole('link', { name: /Dashboard/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Users/i })).toBeVisible();
