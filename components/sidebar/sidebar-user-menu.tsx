@@ -13,7 +13,7 @@ export function SidebarUserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div className="flex items-center gap-2 cursor-pointer hover:bg-sidebar-group-action-hover rounded-md p-1 transition-colors w-full group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto">
+        <div className="flex items-center gap-2 cursor-pointer hover:bg-zinc-100/10 rounded-md p-1 transition-colors w-full group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <User className="h-4 w-4" />
           </div>
@@ -24,7 +24,7 @@ export function SidebarUserMenu() {
           <ChevronsUpDown className="h-4 w-4 text-muted-foreground group-data-[collapsible=icon]:hidden" />
         </div>
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" align="end" className="w-56 bg-white">
+      <DropdownMenuContent side="right" align="end" className="w-56">
         <DropdownMenuLabel>
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -38,24 +38,24 @@ export function SidebarUserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <Star className="mr-2 h-4 w-4" />
+          <Star className="h-4 w-4" />
           <span>Upgrade to Pro</span>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <CheckCircle className="mr-2 h-4 w-4" />
+          <CheckCircle className="h-4 w-4" />
           <span>Account</span>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <CreditCard className="mr-2 h-4 w-4" />
+          <CreditCard className="h-4 w-4" />
           <span>Billing</span>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Bell className="mr-2 h-4 w-4" />
+          <Bell className="h-4 w-4" />
           <span>Notifications</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <LogOut className="mr-2 h-4 w-4" />
+          <LogOut className="h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -10,7 +10,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/ui/dropdown-menu';
 
@@ -94,10 +93,7 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="bg-zinc-50 border shadow-lg p-2 space-y-1"
-              >
+              <DropdownMenuContent align="end" className="shadow-lg p-2 space-y-1">
                 <DropdownMenuItem
                   onClick={async () => {
                     try {
@@ -115,7 +111,6 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
                 >
                   Copy email
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => onEdit(user)}
                   className="rounded-md px-3 py-2.5 text-sm hover:bg-primary/10 hover:text-primary cursor-pointer transition-colors w-full"

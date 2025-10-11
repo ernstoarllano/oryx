@@ -118,7 +118,7 @@ const chartConfig = {
   },
   mobile: {
     label: 'Mobile',
-    color: 'var(--chart-2)'
+    color: 'var(--chart-3)'
   }
 } satisfies ChartConfig;
 
@@ -142,8 +142,8 @@ export function AreaChartInteractive() {
   });
 
   return (
-    <Card className="pt-0">
-      <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+    <Card className="pt-0 border-border">
+      <CardHeader className="flex items-center gap-2 space-y-0 border-b border-border py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
           <CardTitle>Website Analytics</CardTitle>
           <CardDescription>Showing total visitors for the last 3 months</CardDescription>

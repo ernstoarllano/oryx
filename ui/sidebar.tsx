@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui/t
 
 const SIDEBAR_COOKIE_NAME = 'sidebar:state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = '16rem';
+const SIDEBAR_WIDTH = '14rem';
 const SIDEBAR_WIDTH_MOBILE = '18rem';
 const SIDEBAR_WIDTH_ICON = '3rem';
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
@@ -523,12 +523,12 @@ const SidebarMenuItem = React.forwardRef<HTMLLIElement, React.ComponentProps<'li
 SidebarMenuItem.displayName = 'SidebarMenuItem';
 
 const sidebarMenuButtonVariants = cva(
-  'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1 text-left text-medium-mobile md:text-medium-sm outline-none ring-primary-200 transition-[width,height,padding] hover:bg-zinc-100/20 focus-visible:ring-2 active:bg-zinc-100/20 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-zinc-100/20 data-[active=true]:font-medium data-[state=open]:hover:bg-zinc-100/20 group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+  'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1 text-left text-medium-mobile md:text-medium-sm outline-none ring-primary-200 transition-[width,height,padding] hover:bg-zinc-100/10 focus-visible:ring-2 active:bg-zinc-100/10 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-zinc-100/10 data-[active=true]:font-medium data-[state=open]:hover:bg-zinc-100/10 group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 font-medium',
   {
     variants: {
       variant: {
-        default: 'hover:bg-zinc-100/20',
-        outline: 'bg-zinc-100/20 hover:bg-zinc-100/20 border border-zinc-200'
+        default: 'hover:bg-zinc-100/10',
+        outline: 'bg-zinc-100/10 hover:bg-zinc-100/10 border border-zinc-200'
       },
       size: {
         default: 'h-8 text-medium-mobile md:text-medium-sm',
@@ -724,8 +724,8 @@ const SidebarMenuSubButton = React.forwardRef<
       data-size={size}
       data-active={isActive}
       className={cn(
-        'flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 outline-none ring-primary-200 hover:bg-zinc-100/20 focus-visible:ring-2 active:bg-zinc-100/20 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
-        'data-[active=true]:bg-zinc-100/20',
+        'flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 outline-none ring-primary-200 hover:bg-zinc-100/10 focus-visible:ring-2 active:bg-zinc-100/10 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+        'data-[active=true]:bg-zinc-100/10',
         size === 'sm' && 'text-medium-mobile md:text-medium-xs',
         size === 'md' && 'text-medium-mobile md:text-medium-sm',
         'group-data-[collapsible=icon]:hidden',

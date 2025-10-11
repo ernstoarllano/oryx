@@ -13,12 +13,12 @@ export const Route = createRootRoute({
     <QueryClientProvider client={queryClient}>
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+        <SidebarInset className="overflow-y-auto">
+          <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border px-4">
             <SidebarTrigger className="-ml-1 text-sidebar-trigger-foreground bg-transparent hover:bg-transparent" />
             <AppBreadcrumb />
           </header>
-          <div className="flex flex-1 flex-col gap-4 p-4 overflow-y-auto">
+          <div className="flex flex-1 flex-col gap-4 p-4">
             <Outlet />
           </div>
         </SidebarInset>

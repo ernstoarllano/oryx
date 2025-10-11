@@ -34,10 +34,14 @@ export function AppSidebar() {
   const { state } = useSidebar();
 
   return (
-    <Sidebar variant="sidebar" collapsible="icon">
-      <SidebarHeader>
-        <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 p-2 group-data-[collapsible=icon]:p-0">
-          <span className="text-sm font-bold">MC</span>
+    <Sidebar variant="sidebar" collapsible="icon" className="sidebar-gradient">
+      <SidebarHeader className="py-0">
+        <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 px-2 group-data-[collapsible=icon]:p-0">
+          <img
+            src="https://www.montecarlodata.com/wp-content/themes/monte-carlo-2025/public/build/assets/mc-logo-footer-Dr03nARm.svg"
+            alt="MC"
+            className="w-15 aspect-square object-contain group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:h-8"
+          />
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -78,7 +82,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 w-full">
+        <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 w-full">
           <SidebarUserMenu />
         </div>
       </SidebarFooter>

@@ -103,7 +103,7 @@ export function DataTable<TData, TValue>({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button size="sm" className="ml-auto">
-              <Settings2 className="mr-2 h-4 w-4" />
+              <Settings2 className="h-4 w-4" />
               View
             </Button>
           </DropdownMenuTrigger>
@@ -132,7 +132,7 @@ export function DataTable<TData, TValue>({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border border-border overflow-clip">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

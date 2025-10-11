@@ -44,7 +44,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
+        'border-b border-border transition-colors hover:bg-gray-100 data-[state=selected]:bg-gray-100',
         className
       )}
       {...props}
@@ -60,7 +60,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      'h-12 px-4 text-left align-middle font-medium bg-primary text-primary-foreground [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:w-12 [&_[role=checkbox]]:border-white [&_[role=checkbox]]:bg-white [&_[role=checkbox][data-state=checked]]:bg-primary [&_[role=checkbox][data-state=checked]]:text-primary-foreground',
+      'h-12 px-3 text-left align-middle font-medium bg-table-header text-table-header-foreground [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:w-12 [&_[role=checkbox]]:border-white [&_[role=checkbox]]:bg-white [&_[role=checkbox][data-state=checked]]:bg-table-header [&_[role=checkbox][data-state=checked]]:text-table-header-foreground',
       className
     )}
     {...props}
@@ -75,7 +75,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      'p-4 align-middle [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:w-12 [&:has([role=checkbox])]:text-center',
+      'p-3 align-middle [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:w-12 [&:has([role=checkbox])]:text-center',
       className
     )}
     {...props}
