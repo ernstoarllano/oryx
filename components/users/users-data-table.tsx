@@ -2,8 +2,8 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { useConfirmationDialog } from '@/hooks/use-confirmation-dialog.tsx';
 import type { User } from '@/types/api';
+
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
 import {
@@ -12,6 +12,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/ui/dropdown-menu';
+
+import { useConfirmationDialog } from '@/hooks/use-confirmation-dialog';
 
 type UsersDataTableProps = {
   onEdit: (user: User) => void;

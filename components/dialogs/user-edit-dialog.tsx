@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
+import { userFormSchema, type UserFormData } from '@/lib/validations/user';
 import type { User } from '@/types/api';
 
 import { Button } from '@/ui/button';
@@ -14,8 +15,6 @@ import {
 } from '@/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/ui/form';
 import { Input } from '@/ui/input';
-
-import { userFormSchema, type UserFormData } from '@/lib/validations/user';
 
 interface UserEditDialogProps {
   user: User | null;

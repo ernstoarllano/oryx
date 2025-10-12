@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
-
 import type { PipelineHealth as PipelineHealthType } from '@/types/api';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
 
 interface PipelineHealthProps {
   successRate: PipelineHealthType['successRate'];

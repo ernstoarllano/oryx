@@ -2,11 +2,13 @@ import { createFileRoute } from '@tanstack/react-router';
 import { Suspense } from 'react';
 
 import { AreaChartInteractive } from '@/components/charts/area-chart';
+import { ErrorBoundary } from '@/components/errors/error-boundary';
 import { AIModelAccuracy } from '@/components/kpis/ai-model-accuracy';
 import { DataQualityScore } from '@/components/kpis/data-quality-score';
 import { PipelineHealth } from '@/components/kpis/pipeline-health';
 import { SchemaDriftAlerts } from '@/components/kpis/schema-drift-alerts';
 import { DashboardSkeleton } from '@/components/loading/dashboard-skeleton';
+
 import { useDataQualityTrends, useKPIMetrics } from '@/hooks/use-observability-metrics';
 
 function Dashboard() {
@@ -37,8 +39,10 @@ function Dashboard() {
 
 export const Route = createFileRoute('/')({
   component: () => (
-    <Suspense fallback={<DashboardSkeleton />}>
-      <Dashboard />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<DashboardSkeleton />}>
+        <Dashboard />
+      </Suspense>
+    </ErrorBoundary>
   )
 });

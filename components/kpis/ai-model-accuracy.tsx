@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
-
 import type { AIModelAccuracy as AIModelAccuracyType } from '@/types/api';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
 
 interface AIModelAccuracyProps {
   accuracy: AIModelAccuracyType['accuracy'];

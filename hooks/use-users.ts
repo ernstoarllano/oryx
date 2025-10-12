@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
-import { usersApi } from '@/api/users';
 import type { CreateUserRequest, UpdateUserRequest } from '@/types/api';
+
+import { usersApi } from '@/api/users';
 
 /**
  * Query keys for consistent cache management with TanStack Query.

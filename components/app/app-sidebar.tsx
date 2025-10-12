@@ -1,4 +1,8 @@
+import { Link, useLocation } from '@tanstack/react-router';
+import { Home, Users } from 'lucide-react';
+
 import { SidebarUserMenu } from '@/components/sidebar/sidebar-user-menu';
+
 import {
   Sidebar,
   SidebarContent,
@@ -12,8 +16,6 @@ import {
   useSidebar
 } from '@/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/ui/tooltip';
-import { Link, useLocation } from '@tanstack/react-router';
-import { Home, Users } from 'lucide-react';
 
 // Menu items for navigation
 const items = [

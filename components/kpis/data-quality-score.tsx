@@ -1,6 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
-
 import type { DataQualityScore as DataQualityScoreType } from '@/types/api';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/card';
 
 interface DataQualityScoreProps {
   score: DataQualityScoreType['score'];

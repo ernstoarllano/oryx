@@ -4,9 +4,11 @@ import { createRootRoute, Outlet } from '@tanstack/react-router';
 
 import { AppBreadcrumb } from '@/components/app/app-breadcrumb';
 import { AppSidebar } from '@/components/app/app-sidebar';
-import { queryClient } from '@/lib/query-client';
+
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/ui/sidebar';
 import { Toaster } from '@/ui/sonner';
+
+import { queryClient } from '@/lib/query-client';
 
 export const Route = createRootRoute({
   component: () => (
