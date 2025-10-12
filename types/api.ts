@@ -77,3 +77,20 @@ export interface KPIMetrics {
   pipelineHealth: PipelineHealth;
   aiModelAccuracy: AIModelAccuracy;
 }
+
+export interface Todo {
+  id: number;
+  userId: number;
+  title: string;
+  completed: boolean;
+}
+
+export interface CreateTodoRequest {
+  userId: number;
+  title: string;
+  completed?: boolean;
+}
+
+export interface UpdateTodoRequest extends Partial<CreateTodoRequest> {
+  id: number;
+}

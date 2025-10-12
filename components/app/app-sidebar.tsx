@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import { Home, Users } from 'lucide-react';
+import { Home, List, Users } from 'lucide-react';
 
 import { SidebarUserMenu } from '@/components/sidebar/sidebar-user-menu';
 
@@ -28,6 +28,11 @@ const items = [
     title: 'Users',
     url: '/users',
     icon: Users
+  },
+  {
+    title: 'Todos',
+    url: '/todos',
+    icon: List
   }
 ];
 
