@@ -131,6 +131,70 @@ src/
 - **Background refetching** keeps data fresh
 - **Error boundaries** for graceful error handling
 
+```mermaid
+flowchart TD
+    A["Component requests<br/>data"] --> B["Check cache<br/>for existing data"]
+    B --> C{"Data in cache?"}
+    C -- Yes --> D["Return cached<br/>data immediately"]
+    C -- No --> E["Show loading<br/>state"]
+    E --> F["Fetch data<br/>from API"]
+    F --> G["Store in cache<br/>with key"]
+    G --> H["Return fresh<br/>data to component"]
+    D --> I["Component renders<br/>with data"]
+    H --> I
+    I --> J["User interacts<br/>with data"]
+    J --> K["Trigger mutation<br/>or refetch"]
+    K --> L["Update cache<br/>automatically"]
+    L --> I
+
+    classDef decision fill:#ffd700,stroke:#333,stroke-width:2px
+    classDef action fill:#90EE90,stroke:#333,stroke-width:2px
+    classDef process fill:#87CEEB,stroke:#333,stroke-width:2px
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#87CEEB,stroke:#333,stroke-width:2px
+    style C fill:#ffd700,stroke:#333,stroke-width:2px
+    style D fill:#90EE90,stroke:#333,stroke-width:2px
+    style E fill:#ffd700,stroke:#333,stroke-width:2px
+    style F fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#90EE90,stroke:#333,stroke-width:2px
+    style H fill:#90EE90,stroke:#333,stroke-width:2px
+    style I fill:#87CEEB,stroke:#333,stroke-width:2px
+    style J fill:#ffd700,stroke:#333,stroke-width:2px
+    style K fill:#f9f,stroke:#333,stroke-width:2px
+    style L fill:#90EE90,stroke:#333,stroke-width:2px
+```
+
+## **Why TanStack Virtual?**
+
+- **Performance optimization** for large datasets
+- **Memory efficiency** with minimal DOM elements
+- **Automatic buffering** for seamless user experience
+- **Framework agnostic** works with any React setup
+
+```mermaid
+flowchart TD
+    A["API Call<br/>Load 50 results"] --> B["Load 50 items<br/>into memory"]
+    B --> C["Add buffer<br/>of 10 items"]
+    C --> D["Render visible<br/>5 items only"]
+    D --> E["User scrolls<br/>past buffer"]
+    E --> F["Load more 25<br/>results from API"]
+    F --> G["Update buffer<br/>with new data"]
+    G --> D
+
+    classDef decision fill:#ffd700,stroke:#333,stroke-width:2px
+    classDef action fill:#90EE90,stroke:#333,stroke-width:2px
+    classDef process fill:#87CEEB,stroke:#333,stroke-width:2px
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#87CEEB,stroke:#333,stroke-width:2px
+    style C fill:#90EE90,stroke:#333,stroke-width:2px
+    style D fill:#90EE90,stroke:#333,stroke-width:2px
+    style E fill:#ffd700,stroke:#333,stroke-width:2px
+    style F fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#90EE90,stroke:#333,stroke-width:2px
+```
+
 ### Why React Hook Form + Zod?
 
 - **Performance**: Uncontrolled components with minimal re-renders
