@@ -3,14 +3,14 @@ import { Suspense } from 'react';
 
 import { ErrorBoundary } from '@/components/errors/error-boundary';
 import { PageLoading } from '@/components/loading/loading-spinner';
-import { VirtualTodos } from '@/components/virtual-todos';
+import { TodoList } from '@/components/todos/todo-list';
 
 import { useTodos } from '@/hooks/use-todos';
 
 function TodosContent() {
   const { data: todos } = useTodos();
 
-  return <VirtualTodos todos={todos} height={500} />;
+  return <TodoList todos={todos} height={500} />;
 }
 
 export const Route = createFileRoute('/todos/')({
