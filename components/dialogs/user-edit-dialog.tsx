@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
 import { userFormSchema, type UserFormData } from '@/lib/validations/user';
-import type { User } from '@/types/api';
+import type { User } from '@/types/users';
 
 import { Button } from '@/ui/button';
 import {
@@ -36,9 +36,7 @@ export function UserEditDialog({
     defaultValues: {
       name: user?.name || '',
       username: user?.username || '',
-      email: user?.email || '',
-      phone: user?.phone || '',
-      website: user?.website || ''
+      email: user?.email || ''
     }
   });
 
@@ -79,7 +77,6 @@ export function UserEditDialog({
                 </FormItem>
               )}
             />
-
             <FormField
               control={form.control}
               name="username"
@@ -93,7 +90,6 @@ export function UserEditDialog({
                 </FormItem>
               )}
             />
-
             <FormField
               control={form.control}
               name="email"
@@ -107,35 +103,6 @@ export function UserEditDialog({
                 </FormItem>
               )}
             />
-
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Phone</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Enter phone number" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="website"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Website</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Enter website" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
             <DialogFooter>
               <Button type="button" variant="outline" onClick={handleCancel}>
                 Cancel

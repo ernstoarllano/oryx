@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { Suspense, useState } from 'react';
 
 import type { UserFormData } from '@/lib/validations/user';
-import type { User } from '@/types/api';
+import type { User } from '@/types/users';
 
 import { DataTable } from '@/components/data-table';
 import { UserCreateDialog } from '@/components/dialogs/user-create-dialog';
@@ -29,7 +29,7 @@ function UsersContent() {
     setEditingUser(user);
   };
 
-  const handleDelete = (userId: number) => {
+  const handleDelete = (userId: string) => {
     deleteUser(userId);
   };
 
@@ -43,8 +43,8 @@ function UsersContent() {
   };
 
   const handleEditSubmit = (data: UserFormData) => {
-    if (editingUser) {
-      updateUser({ ...data, id: editingUser.id });
+    if (editingUser?.id) {
+      updateUser({ id: editingUser.id, input: data });
       setEditingUser(null);
     }
   };
@@ -69,7 +69,7 @@ function UsersContent() {
 
       <DataTable
         columns={columns}
-        data={users}
+        data={users?.data ?? []}
         searchPlaceholder="Search by name, email, or phone..."
       />
       {DialogComponent}

@@ -6,6 +6,7 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
+  type InitialTableState,
   type SortingState,
   useReactTable,
   type VisibilityState
@@ -29,12 +30,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  initialState?: InitialTableState;
   searchPlaceholder?: string;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  initialState,
   searchPlaceholder = 'Search...'
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -45,6 +48,7 @@ export function DataTable<TData, TValue>({
   const table = useReactTable({
     data,
     columns,
+    initialState,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
@@ -62,11 +66,8 @@ export function DataTable<TData, TValue>({
       const email = String(row.getValue('email')).toLowerCase();
       if (email.includes(searchValue)) return true;
 
-      const phone = String(row.getValue('phone')).toLowerCase();
-      if (phone.includes(searchValue)) return true;
-
-      const website = String(row.getValue('website')).toLowerCase();
-      if (website.includes(searchValue)) return true;
+      const username = String(row.getValue('username')).toLowerCase();
+      if (username.includes(searchValue)) return true;
 
       return false;
     },

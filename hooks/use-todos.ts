@@ -1,7 +1,18 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
-import { todosApi } from '@/api/todos';
-import type { CreateTodoRequest, UpdateTodoRequest } from '@/types/api';
+import type {
+  CreateTodoMutation,
+  CreateTodoMutationVariables,
+  DeleteTodoMutation,
+  DeleteTodoMutationVariables,
+  GetTodosQuery,
+  UpdateTodoMutation,
+  UpdateTodoMutationVariables
+} from 'types/gql/graphql';
+
+import { CreateTodo, DeleteTodo, GetTodos, UpdateTodo } from '@/graphql/queries';
+
+import { graphqlClient } from '@/lib/graphql-client';
 
 /**
  * Query keys for consistent cache management with TanStack Query.
@@ -17,21 +28,21 @@ import type { CreateTodoRequest, UpdateTodoRequest } from '@/types/api';
  * queryClient.invalidateQueries({ queryKey: todoKeys.all });
  *
  * // Invalidate only todo lists
- * queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
+ * queryClient.invalidateQueries({ queryKey: todoKeys.lists({ limit: 10 }) });
  *
  * // Invalidate specific todo detail
- * queryClient.invalidateQueries({ queryKey: todoKeys.detail(123) });
+ * queryClient.invalidateQueries({ queryKey: todoKeys.detail('123') });
  * ```
  */
 export const todoKeys = {
   /** Base key for all todo-related queries: `['todos']` */
   all: ['todos'] as const,
 
-  /** Key for todo lists: `['todos', 'list']` */
-  lists: () => [...todoKeys.all, 'list'] as const,
+  /** Key for todo lists with variables: `['todos', { vars }]` */
+  lists: (vars: unknown) => [...todoKeys.all, { vars }] as const,
 
-  /** Key for specific todo detail: `['todos', 'detail', id]` */
-  detail: (id: number) => [...todoKeys.all, 'detail', id] as const
+  /** Key for specific todo detail: `['todos', { id }]` */
+  detail: (id: string) => [...todoKeys.all, { id }] as const
 };
 
 /**
@@ -42,19 +53,25 @@ export const todoKeys = {
  * - No need to handle loading states manually
  * - Automatically retries on error
  *
+ * @param limit - Maximum number of todos to fetch (default: 10)
  * @returns Query result with todos data
  * @example
  * ```typescript
  * function TodosList() {
- *   const { data: todos } = useTodos();
- *   return <div>{todos.map(todo => <TodoCard key={todo.id} todo={todo} />)}</div>;
+ *   const { data: todos } = useTodos(50);
+ *   return <div>{todos.data.map(todo => <TodoCard key={todo.id} todo={todo} />)}</div>;
  * }
  * ```
  */
-export function useTodos() {
+export function useTodos(limit = 10) {
   return useSuspenseQuery({
-    queryKey: todoKeys.lists(),
-    queryFn: ({ signal }) => todosApi.getTodos(signal),
+    queryKey: todoKeys.lists({ limit }),
+    queryFn: async () => {
+      const res = await graphqlClient.request<GetTodosQuery>(GetTodos, {
+        options: { paginate: { page: 1, limit } }
+      });
+      return res.todos;
+    },
     staleTime: 5 * 60 * 1000 // 5 minutes
   });
 }
@@ -73,7 +90,7 @@ export function useTodos() {
  *   const { mutate: createTodo, isPending } = useCreateTodo();
  *
  *   const handleSubmit = (data) => {
- *     createTodo(data);
+ *     createTodo({ title: data.title });
  *   };
  * }
  * ```
@@ -82,17 +99,24 @@ export function useCreateTodo() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (todoData: CreateTodoRequest) => todosApi.createTodo(todoData),
+    mutationFn: async (input: CreateTodoMutationVariables['input']) => {
+      const res = await graphqlClient.request<CreateTodoMutation>(CreateTodo, {
+        input
+      });
+      return res.createTodo;
+    },
     meta: {
       successMessage: 'Todo created successfully',
       errorMessage: 'Failed to create todo'
     },
     onSuccess: (newTodo) => {
       // Invalidate and refetch todos list
-      queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: todoKeys.all });
 
       // Optionally add the new todo to the cache
-      queryClient.setQueryData(todoKeys.detail(newTodo.id), newTodo);
+      if (newTodo?.id) {
+        queryClient.setQueryData(todoKeys.detail(newTodo.id), newTodo);
+      }
     }
   });
 }
@@ -107,11 +131,11 @@ export function useCreateTodo() {
  * @returns Mutation object with updateTodo function
  * @example
  * ```typescript
- * function EditTodoForm({ todo }: { todo: Todo }) {
+ * function EditTodoForm({ todo }: { todo: GqlTodo }) {
  *   const { mutate: updateTodo, isPending } = useUpdateTodo();
  *
  *   const handleSubmit = (data) => {
- *     updateTodo({ ...data, id: todo.id });
+ *     updateTodo({ id: todo.id!, input: { title: data.title } });
  *   };
  * }
  * ```
@@ -120,17 +144,25 @@ export function useUpdateTodo() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (todoData: UpdateTodoRequest) => todosApi.updateTodo(todoData),
+    mutationFn: async (vars: UpdateTodoMutationVariables) => {
+      const res = await graphqlClient.request<UpdateTodoMutation, UpdateTodoMutationVariables>(
+        UpdateTodo,
+        vars
+      );
+      return res.updateTodo;
+    },
     meta: {
       successMessage: 'Todo updated successfully',
       errorMessage: 'Failed to update todo'
     },
     onSuccess: (updatedTodo) => {
       // Update the specific todo in cache
-      queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: todoKeys.all });
 
       // Optionally add the new todo to the cache
-      queryClient.setQueryData(todoKeys.detail(updatedTodo.id), updatedTodo);
+      if (updatedTodo?.id) {
+        queryClient.setQueryData(todoKeys.detail(updatedTodo.id), updatedTodo);
+      }
     }
   });
 }
@@ -145,11 +177,11 @@ export function useUpdateTodo() {
  * @returns Mutation object with deleteTodo function
  * @example
  * ```typescript
- * function TodoActions({ todo }: { todo: Todo }) {
+ * function TodoActions({ todo }: { todo: GqlTodo }) {
  *   const { mutate: deleteTodo } = useDeleteTodo();
  *
  *   const handleDelete = () => {
- *     deleteTodo(todo.id);
+ *     deleteTodo(todo.id!);
  *   };
  * }
  * ```
@@ -158,7 +190,13 @@ export function useDeleteTodo() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: number) => todosApi.deleteTodo(id),
+    mutationFn: async (id: DeleteTodoMutationVariables['id']) => {
+      const res = await graphqlClient.request<DeleteTodoMutation, DeleteTodoMutationVariables>(
+        DeleteTodo,
+        { id }
+      );
+      return res.deleteTodo;
+    },
     meta: {
       successMessage: 'Todo deleted successfully',
       errorMessage: 'Failed to delete todo'
@@ -168,7 +206,7 @@ export function useDeleteTodo() {
       queryClient.removeQueries({ queryKey: todoKeys.detail(deletedId) });
 
       // Invalidate todos list
-      queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: todoKeys.all });
     }
   });
 }

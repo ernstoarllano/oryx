@@ -10,7 +10,7 @@ import { useTodos } from '@/hooks/use-todos';
 function TodosContent() {
   const { data: todos } = useTodos();
 
-  return <TodoList todos={todos} height={500} />;
+  return <TodoList todos={todos?.data ?? []} height={500} />;
 }
 
 export const Route = createFileRoute('/todos/')({

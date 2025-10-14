@@ -1,7 +1,7 @@
-import { CheckCircle, Circle, Edit, Trash2, User } from 'lucide-react';
+import { CheckCircle, Circle, Edit, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
-import type { Todo } from '@/types/api';
+import type { Todo } from '@/types/todos';
 
 import { Button } from '@/ui/button';
 
@@ -13,41 +13,49 @@ interface TodoItemProps {
 
 export function TodoItem({ todo }: TodoItemProps) {
   const [isEditing, setIsEditing] = useState(false);
-  const [editTitle, setEditTitle] = useState(todo.title);
+  const [editTitle, setEditTitle] = useState(todo?.title || '');
 
   const { mutate: updateTodo, isPending: isUpdating } = useUpdateTodo();
   const { mutate: deleteTodo, isPending: isDeleting } = useDeleteTodo();
 
+  if (!todo) return null;
+
   const handleToggleComplete = () => {
-    updateTodo({
-      id: todo.id,
-      userId: todo.userId,
-      title: todo.title,
-      completed: !todo.completed
-    });
+    if (todo.id) {
+      updateTodo({
+        id: todo.id,
+        input: {
+          title: todo.title || '',
+          completed: !todo.completed
+        }
+      });
+    }
   };
 
   const handleEdit = () => {
-    if (isEditing && editTitle.trim() !== todo.title) {
+    if (isEditing && editTitle.trim() !== todo.title && todo.id) {
       updateTodo({
         id: todo.id,
-        userId: todo.userId,
-        title: editTitle.trim(),
-        completed: todo.completed
+        input: {
+          title: editTitle.trim(),
+          completed: todo.completed || false
+        }
       });
     }
     setIsEditing(!isEditing);
   };
 
   const handleDelete = () => {
-    deleteTodo(todo.id);
+    if (todo.id) {
+      deleteTodo(todo.id);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       handleEdit();
     } else if (e.key === 'Escape') {
-      setEditTitle(todo.title);
+      setEditTitle(todo.title || '');
       setIsEditing(false);
     }
   };
@@ -65,11 +73,6 @@ export function TodoItem({ todo }: TodoItemProps) {
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <User className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">User {todo.userId}</span>
-        </div>
-
         {isEditing ? (
           <input
             type="text"
@@ -81,7 +84,7 @@ export function TodoItem({ todo }: TodoItemProps) {
           />
         ) : (
           <p className={`text-sm ${todo.completed ? 'line-through text-muted-foreground' : ''}`}>
-            {todo.title}
+            {todo.title || 'Untitled'}
           </p>
         )}
       </div>

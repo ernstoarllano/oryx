@@ -2,7 +2,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import type { Todo } from '@/types/api';
+import type { Todo } from '@/types/todos';
 
 import { TodoItem } from '@/components/todos/toda-item';
 
@@ -22,7 +22,6 @@ interface TodoListProps {
 export function TodoList({ todos, height = 400, className = '' }: TodoListProps) {
   const parentRef = useRef<HTMLDivElement>(null);
   const [newTodoTitle, setNewTodoTitle] = useState('');
-  const [newTodoUserId, setNewTodoUserId] = useState(1);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   const { mutate: createTodo, isPending: isCreating } = useCreateTodo();
@@ -38,7 +37,6 @@ export function TodoList({ todos, height = 400, className = '' }: TodoListProps)
     e.preventDefault();
     if (newTodoTitle.trim()) {
       createTodo({
-        userId: newTodoUserId,
         title: newTodoTitle.trim(),
         completed: false
       });
@@ -71,17 +69,6 @@ export function TodoList({ todos, height = 400, className = '' }: TodoListProps)
                 placeholder="Enter todo title..."
                 className="flex-1 px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
               />
-              <select
-                value={newTodoUserId}
-                onChange={(e) => setNewTodoUserId(Number(e.target.value))}
-                className="px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-              >
-                {Array.from({ length: 10 }, (_, i) => (
-                  <option key={`user-${i + 1}`} value={i + 1}>
-                    User {i + 1}
-                  </option>
-                ))}
-              </select>
               <Button type="submit" disabled={!newTodoTitle.trim() || isCreating} variant="default">
                 {isCreating ? 'Creating...' : 'Create'}
               </Button>
@@ -110,6 +97,7 @@ export function TodoList({ todos, height = 400, className = '' }: TodoListProps)
           >
             {virtualizer.getVirtualItems().map((virtualItem) => {
               const todo = todos[virtualItem.index];
+              if (!todo) return null;
               return (
                 <div
                   key={virtualItem.key}

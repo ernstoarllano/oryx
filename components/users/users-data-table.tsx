@@ -2,7 +2,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 
-import type { User } from '@/types/api';
+import type { User } from '@/types/users';
 
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
@@ -17,7 +17,7 @@ import { useConfirmationDialog } from '@/hooks/use-confirmation-dialog';
 
 type UsersDataTableProps = {
   onEdit: (user: User) => void;
-  onDelete: (userId: number) => void;
+  onDelete: (userId: string) => void;
 };
 
 export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
@@ -57,28 +57,9 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
       cell: ({ row }) => <div className="lowercase">{row.getValue('email')}</div>
     },
     {
-      accessorKey: 'phone',
-      header: 'Phone',
-      cell: ({ row }) => <div>{row.getValue('phone')}</div>
-    },
-    {
-      accessorKey: 'website',
-      header: 'Website',
-      cell: ({ row }) => {
-        const website = row.getValue('website') as string;
-        return website ? (
-          <a
-            href={`https://${website}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            {website}
-          </a>
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        );
-      }
+      accessorKey: 'username',
+      header: 'Username',
+      cell: ({ row }) => <div className="lowercase">{row.getValue('username')}</div>
     },
     {
       id: 'actions',
@@ -99,9 +80,9 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
                 <DropdownMenuItem
                   onClick={async () => {
                     try {
-                      await navigator.clipboard.writeText(user.email);
+                      await navigator.clipboard.writeText(user?.email ?? '');
                       toast.success('Email copied to clipboard', {
-                        description: `${user.email} has been copied to your clipboard.`
+                        description: `${user?.email} has been copied to your clipboard.`
                       });
                     } catch (_error) {
                       toast.error('Failed to copy email', {
@@ -123,11 +104,11 @@ export function UsersDataTable({ onEdit, onDelete }: UsersDataTableProps) {
                   onClick={() =>
                     showDialog({
                       title: 'Delete User',
-                      description: `Are you sure you want to delete ${user.name}? This action cannot be undone.`,
+                      description: `Are you sure you want to delete ${user?.name}? This action cannot be undone.`,
                       confirmText: 'Delete',
                       cancelText: 'Cancel',
                       variant: 'destructive',
-                      onConfirm: () => onDelete(user.id)
+                      onConfirm: () => onDelete(user?.id ?? '')
                     })
                   }
                   className="rounded-md px-3 py-2.5 text-sm hover:bg-destructive/20 hover:text-destructive cursor-pointer transition-colors text-destructive w-full"

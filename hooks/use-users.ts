@@ -1,8 +1,20 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
-import type { CreateUserRequest, UpdateUserRequest } from '@/types/api';
+import type {
+  CreateUserMutation,
+  CreateUserMutationVariables,
+  DeleteUserMutation,
+  DeleteUserMutationVariables,
+  GetUserQuery,
+  GetUserQueryVariables,
+  GetUsersQuery,
+  UpdateUserMutation,
+  UpdateUserMutationVariables
+} from 'types/gql/graphql';
 
-import { usersApi } from '@/api/users';
+import { CreateUser, DeleteUser, GetUser, GetUsers, UpdateUser } from '@/graphql/queries';
+
+import { graphqlClient } from '@/lib/graphql-client';
 
 /**
  * Query keys for consistent cache management with TanStack Query.
@@ -18,80 +30,92 @@ import { usersApi } from '@/api/users';
  * queryClient.invalidateQueries({ queryKey: userKeys.all });
  *
  * // Invalidate only user lists
- * queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+ * queryClient.invalidateQueries({ queryKey: userKeys.list({ limit: 10 }) });
  *
  * // Invalidate specific user detail
- * queryClient.invalidateQueries({ queryKey: userKeys.detail(123) });
+ * queryClient.invalidateQueries({ queryKey: userKeys.detail('123') });
  * ```
  */
-export const userKeys = {
+const userKeys = {
   /** Base key for all user-related queries: `['users']` */
   all: ['users'] as const,
 
-  /** Key for user lists: `['users', 'list']` */
-  lists: () => [...userKeys.all, 'list'] as const,
+  /** Key for user lists with variables: `['users', { vars }]` */
+  list: (vars: unknown) => [...userKeys.all, { vars }] as const,
 
-  /** Key for filtered user lists: `['users', 'list', { filters }]` */
-  list: (filters: Record<string, unknown>) => [...userKeys.lists(), { filters }] as const,
-
-  /** Base key for user details: `['users', 'detail']` */
-  details: () => [...userKeys.all, 'detail'] as const,
-
-  /** Key for specific user detail: `['users', 'detail', id]` */
-  detail: (id: number) => [...userKeys.details(), id] as const
+  /** Key for specific user detail: `['users', { id }]` */
+  detail: (id: string) => [...userKeys.all, { id }] as const
 };
 
 /**
- * Hook to fetch all users with automatic loading states.
+ * Hook to fetch all users with automatic loading states using GraphQL.
  *
  * Uses `useSuspenseQuery` which means:
  * - Component will suspend while loading (show fallback)
  * - No need to handle loading states manually
  * - Automatically retries on error
+ * - Generated types provide full type safety
  *
- * @returns Query result with user data
+ * @param limit - Maximum number of users to fetch (default: 10)
+ * @returns Query result with user data and pagination info
  * @example
  * ```typescript
  * function UsersList() {
- *   const { data: users } = useUsers();
- *   return <div>{users.map(user => <UserCard key={user.id} user={user} />)}</div>;
+ *   const { data: users } = useUsers(50);
+ *   return (
+ *     <div>
+ *       {users.data.map(user => <UserCard key={user.id} user={user} />)}
+ *       <p>Total: {users.meta.totalCount}</p>
+ *     </div>
+ *   );
  * }
  * ```
  */
-export function useUsers() {
+export function useUsers(limit = 10) {
   return useSuspenseQuery({
-    queryKey: userKeys.lists(),
-    queryFn: ({ signal }) => usersApi.getUsers(signal)
+    queryKey: userKeys.list({ limit }),
+    queryFn: async () => {
+      const res = await graphqlClient.request<GetUsersQuery>(GetUsers, {
+        options: { paginate: { page: 1, limit } }
+      });
+      return res.users;
+    }
   });
 }
 
 /**
- * Hook to fetch a single user by ID with automatic loading states.
+ * Hook to fetch a single user by ID with automatic loading states using GraphQL.
  *
- * @param id - The user ID to fetch
+ * @param id - The user ID to fetch (string)
  * @returns Query result with user data
  * @example
  * ```typescript
- * function UserProfile({ userId }: { userId: number }) {
+ * function UserProfile({ userId }: { userId: string }) {
  *   const { data: user } = useUser(userId);
- *   return <div>{user.name} - {user.email}</div>;
+ *   return <div>{user?.name} - {user?.email}</div>;
  * }
  * ```
  */
-export function useUser(id: number) {
+export function useUser(id: string) {
   return useSuspenseQuery({
     queryKey: userKeys.detail(id),
-    queryFn: ({ signal }) => usersApi.getUser(id, signal)
+    queryFn: async () => {
+      const res = await graphqlClient.request<GetUserQuery, GetUserQueryVariables>(GetUser, {
+        id
+      });
+      return res.user;
+    }
   });
 }
 
 /**
- * Hook to create a new user with automatic cache updates.
+ * Hook to create a new user with automatic cache updates using GraphQL.
  *
  * Features:
  * - Optimistic updates (adds user to cache immediately)
  * - Automatic cache invalidation
  * - Toast notifications via meta messages
+ * - Generated types ensure type safety
  *
  * @returns Mutation object with createUser function
  * @example
@@ -100,104 +124,105 @@ export function useUser(id: number) {
  *   const { mutate: createUser, isPending } = useCreateUser();
  *
  *   const handleSubmit = (data) => {
- *     createUser(data);
+ *     createUser({ name: data.name, username: data.username, email: data.email });
  *   };
  * }
  * ```
  */
 export function useCreateUser() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: (userData: CreateUserRequest) => usersApi.createUser(userData),
+    mutationFn: async (input: CreateUserMutationVariables['input']) => {
+      const res = await graphqlClient.request<CreateUserMutation>(CreateUser, {
+        input
+      });
+      return res.createUser;
+    },
     meta: {
       successMessage: 'User created successfully',
       errorMessage: 'Failed to create user'
     },
-    onSuccess: (newUser) => {
-      // Invalidate and refetch users list
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
-
-      // Optionally add the new user to the cache
-      queryClient.setQueryData(userKeys.detail(newUser.id), newUser);
-    }
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: userKeys.all })
   });
 }
 
 /**
- * Hook to update an existing user with automatic cache updates.
+ * Hook to update an existing user with automatic cache updates using GraphQL.
  *
  * Features:
  * - Updates user in cache immediately
  * - Invalidates user list to ensure consistency
  * - Toast notifications via meta messages
+ * - Generated types ensure type safety
  *
  * @returns Mutation object with updateUser function
  * @example
  * ```typescript
- * function EditUserForm({ user }: { user: User }) {
+ * function EditUserForm({ user }: { user: GqlUser }) {
  *   const { mutate: updateUser, isPending } = useUpdateUser();
  *
  *   const handleSubmit = (data) => {
- *     updateUser({ ...data, id: user.id });
+ *     updateUser({ id: user.id!, input: { name: data.name, username: data.username, email: data.email } });
  *   };
  * }
  * ```
  */
 export function useUpdateUser() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: (userData: UpdateUserRequest) => usersApi.updateUser(userData),
+    mutationFn: async (vars: UpdateUserMutationVariables) => {
+      const res = await graphqlClient.request<UpdateUserMutation, UpdateUserMutationVariables>(
+        UpdateUser,
+        vars
+      );
+      return res.updateUser;
+    },
     meta: {
       successMessage: 'User updated successfully',
       errorMessage: 'Failed to update user'
     },
-    onSuccess: (updatedUser) => {
-      // Update the specific user in cache
-      queryClient.setQueryData(userKeys.detail(updatedUser.id), updatedUser);
-
-      // Invalidate users list to ensure consistency
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
+      queryClient.invalidateQueries({ queryKey: userKeys.detail(id) });
     }
   });
 }
 
 /**
- * Hook to delete a user with automatic cache cleanup.
+ * Hook to delete a user with automatic cache cleanup using GraphQL.
  *
  * Features:
  * - Removes user from cache immediately
  * - Invalidates user list to ensure consistency
  * - Toast notifications via meta messages
+ * - Generated types ensure type safety
  *
  * @returns Mutation object with deleteUser function
  * @example
  * ```typescript
- * function UserActions({ user }: { user: User }) {
+ * function UserActions({ user }: { user: GqlUser }) {
  *   const { mutate: deleteUser } = useDeleteUser();
  *
  *   const handleDelete = () => {
- *     deleteUser(user.id);
+ *     deleteUser(user.id!);
  *   };
  * }
  * ```
  */
 export function useDeleteUser() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: (id: number) => usersApi.deleteUser(id),
+    mutationFn: async (id: DeleteUserMutationVariables['id']) => {
+      const res = await graphqlClient.request<DeleteUserMutation, DeleteUserMutationVariables>(
+        DeleteUser,
+        { id }
+      );
+      return res.deleteUser;
+    },
     meta: {
       successMessage: 'User deleted successfully',
       errorMessage: 'Failed to delete user'
     },
-    onSuccess: (_, deletedId) => {
-      // Remove the user from cache
-      queryClient.removeQueries({ queryKey: userKeys.detail(deletedId) });
-
-      // Invalidate users list
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
-    }
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: userKeys.all })
   });
 }
