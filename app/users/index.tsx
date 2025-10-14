@@ -5,7 +5,7 @@ import { Suspense, useState } from 'react';
 import type { UserFormData } from '@/lib/validations/user';
 import type { User } from '@/types/users';
 
-import { DataTable } from '@/components/data-table';
+import { DataTable } from '@/components/data-table/data-table';
 import { UserCreateDialog } from '@/components/dialogs/user-create-dialog';
 import { UserEditDialog } from '@/components/dialogs/user-edit-dialog';
 import { ErrorBoundary } from '@/components/errors/error-boundary';
