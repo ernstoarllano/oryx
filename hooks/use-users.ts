@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 
 import type {
   CreateUserMutation,
@@ -41,7 +41,7 @@ const userKeys = {
   all: ['users'] as const,
 
   /** Key for user lists with variables: `['users', { vars }]` */
-  list: (vars: unknown) => [...userKeys.all, { vars }] as const,
+  list: ['users', 'list'] as const,
 
   /** Key for specific user detail: `['users', { id }]` */
   detail: (id: string) => [...userKeys.all, { id }] as const
@@ -73,7 +73,7 @@ const userKeys = {
  */
 export function useUsers(limit = 10) {
   return useSuspenseQuery({
-    queryKey: userKeys.list({ limit }),
+    queryKey: userKeys.list,
     queryFn: async () => {
       const res = await graphqlClient.request<GetUsersQuery>(GetUsers, {
         options: { paginate: { page: 1, limit } }
@@ -130,7 +130,6 @@ export function useUser(id: string) {
  * ```
  */
 export function useCreateUser() {
-  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: CreateUserMutationVariables['input']) => {
       const res = await graphqlClient.request<CreateUserMutation>(CreateUser, {
@@ -142,7 +141,32 @@ export function useCreateUser() {
       successMessage: 'User created successfully',
       errorMessage: 'Failed to create user'
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: userKeys.all })
+    // When mutate is called:
+    onMutate: async (newUser, context) => {
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await context.client.cancelQueries({ queryKey: userKeys.all });
+
+      // Snapshot the previous value
+      const previousUsers = context.client.getQueryData(userKeys.list);
+
+      // Optimistically update to the new value
+      context.client.setQueryData<GetUsersQuery['users']>(userKeys.list, (old) => ({
+        ...old,
+        data: [...(old?.data ?? []), newUser]
+      }));
+
+      // Return a result with the snapshotted value
+      return { previousUsers };
+    },
+    // If the mutation fails,
+    // use the result returned from onMutate to roll back
+    onError: (_err, _newTodo, onMutateResult, context) => {
+      context.client.setQueryData(userKeys.list, onMutateResult?.previousUsers);
+    },
+    // Always refetch after error or success:
+    onSettled: (_data, _error, _variables, _onMutateResult, context) =>
+      context.client.invalidateQueries({ queryKey: userKeys.all })
   });
 }
 
@@ -168,7 +192,6 @@ export function useCreateUser() {
  * ```
  */
 export function useUpdateUser() {
-  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (vars: UpdateUserMutationVariables) => {
       const res = await graphqlClient.request<UpdateUserMutation, UpdateUserMutationVariables>(
@@ -181,9 +204,32 @@ export function useUpdateUser() {
       successMessage: 'User updated successfully',
       errorMessage: 'Failed to update user'
     },
-    onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
-      queryClient.invalidateQueries({ queryKey: userKeys.detail(id) });
+    // When mutate is called:
+    onMutate: async ({ id, input }, context) => {
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await context.client.cancelQueries({ queryKey: userKeys.all });
+
+      // Snapshot the previous value
+      const previousUsers = context.client.getQueryData(userKeys.list);
+
+      // Optimistically update to the new value
+      context.client.setQueryData<GetUsersQuery['users']>(userKeys.list, (old) => ({
+        ...old,
+        data: old?.data?.map((user) => (user?.id === id ? { ...user, ...input } : user))
+      }));
+
+      // Return a result with the snapshotted value
+      return { previousUsers };
+    },
+    // If the mutation fails,
+    // use the result returned from onMutate to roll back
+    onError: (_err, _vars, onMutateResult, context) => {
+      context.client.setQueryData(userKeys.list, onMutateResult?.previousUsers);
+    },
+    // Always refetch after error or success:
+    onSettled: (_data, _error, _variables, _onMutateResult, context) => {
+      context.client.invalidateQueries({ queryKey: userKeys.all });
     }
   });
 }
@@ -210,7 +256,6 @@ export function useUpdateUser() {
  * ```
  */
 export function useDeleteUser() {
-  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: DeleteUserMutationVariables['id']) => {
       const res = await graphqlClient.request<DeleteUserMutation, DeleteUserMutationVariables>(
@@ -223,6 +268,31 @@ export function useDeleteUser() {
       successMessage: 'User deleted successfully',
       errorMessage: 'Failed to delete user'
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: userKeys.all })
+    // When mutate is called:
+    onMutate: async (deletedId, context) => {
+      // Cancel any outgoing refetches
+      // (so they don't overwrite our optimistic update)
+      await context.client.cancelQueries({ queryKey: userKeys.all });
+
+      // Snapshot the specific user
+      const previousUsers = context.client.getQueryData(userKeys.list);
+
+      // Optimistically update to the new value
+      context.client.setQueryData<GetUsersQuery['users']>(userKeys.list, (old) => ({
+        ...old,
+        data: old?.data?.filter((user) => user?.id !== deletedId)
+      }));
+
+      // Return a result with the snapshotted value
+      return { previousUsers };
+    },
+    // If the mutation fails,
+    // use the result returned from onMutate to roll back
+    onError: (_err, _deletedId, onMutateResult, context) => {
+      context.client.setQueryData(userKeys.list, onMutateResult?.previousUsers);
+    },
+    // Always refetch after error or success:
+    onSettled: (_data, _error, _variables, _onMutateResult, context) =>
+      context.client.invalidateQueries({ queryKey: userKeys.all })
   });
 }
