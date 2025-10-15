@@ -36,15 +36,23 @@ import { graphqlClient } from '@/lib/graphql-client';
  * queryClient.invalidateQueries({ queryKey: userKeys.detail('123') });
  * ```
  */
+const keyword = 'users';
 const userKeys = {
   /** Base key for all user-related queries: `['users']` */
-  all: ['users'] as const,
+  all: [keyword] as const,
 
   /** Key for user lists with variables: `['users', { vars }]` */
-  list: ['users', 'list'] as const,
+  list: [keyword, 'list'] as const,
 
   /** Key for specific user detail: `['users', { id }]` */
-  detail: (id: string) => [...userKeys.all, { id }] as const
+  detail: (id: string) => [keyword, { id }] as const,
+
+  /** Mutation keys for specific operations */
+  mutations: {
+    create: [keyword, 'create'] as const,
+    update: [keyword, 'update'] as const,
+    delete: [keyword, 'delete'] as const
+  }
 };
 
 /**
@@ -131,6 +139,7 @@ export function useUser(id: string) {
  */
 export function useCreateUser() {
   return useMutation({
+    mutationKey: userKeys.mutations.create,
     mutationFn: async (input: CreateUserMutationVariables['input']) => {
       const res = await graphqlClient.request<CreateUserMutation>(CreateUser, {
         input
@@ -193,6 +202,7 @@ export function useCreateUser() {
  */
 export function useUpdateUser() {
   return useMutation({
+    mutationKey: userKeys.mutations.update,
     mutationFn: async (vars: UpdateUserMutationVariables) => {
       const res = await graphqlClient.request<UpdateUserMutation, UpdateUserMutationVariables>(
         UpdateUser,
@@ -257,6 +267,7 @@ export function useUpdateUser() {
  */
 export function useDeleteUser() {
   return useMutation({
+    mutationKey: userKeys.mutations.delete,
     mutationFn: async (id: DeleteUserMutationVariables['id']) => {
       const res = await graphqlClient.request<DeleteUserMutation, DeleteUserMutationVariables>(
         DeleteUser,
